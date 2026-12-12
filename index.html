@@ -335,7 +335,7 @@
   /* 4. желание */
   GAMES.push({
     title: "Загадай желание 🌟",
-    hint: "Зажми звезду и держи. Можно отпускать — прогресс не сбросится, просто продолжай.",
+    hint: "Нажимай на звезду 10 раз — чем больше нажатий, тем ближе желание.",
     mount: function (stage, done) {
       var wrap = document.createElement("div"); wrap.className = "holdwrap";
       var ring = document.createElement("div"); ring.className = "ring";
@@ -343,24 +343,23 @@
       var pctEl = document.createElement("div"); pctEl.className = "percent"; pctEl.textContent = "0%";
       wrap.appendChild(ring); wrap.appendChild(btn); wrap.appendChild(pctEl);
       stage.appendChild(wrap);
-      var t = 0, timer = null, finished = false;
-      function tick() {
-        t += 50;
-        var pct = Math.min(100, Math.round(t / 4000 * 100));
+      var taps = 0;
+      progress(0, 10);
+      function hit(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (taps >= 10) return;
+        taps++;
+        var pct = taps * 10;
         pctEl.textContent = pct + "%";
         ring.style.setProperty("--p", (pct * 3.6) + "deg");
-        progress(0, 1, pct + "%");
-        if (pct >= 100 && !finished) { finished = true; stop(); beep(1046, .2); buzz([30, 60, 30]); done(); }
+        progress(taps, 10);
+        beep(420 + taps * 45, .07); buzz(10);
+        btn.style.transform = "scale(.92)";
+        setTimeout(function () { btn.style.transform = ""; }, 90);
+        if (taps >= 10) { beep(1046, .2); buzz([30, 60, 30]); done(); }
       }
-      function start(e) {
-        if (e) e.preventDefault();
-        if (finished || timer) return;
-        beep(420, .1);
-        timer = setInterval(tick, 50);
-      }
-      function stop() { if (timer) { clearInterval(timer); timer = null; } }
-      btn.addEventListener("pointerdown", start);
-      ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(function (ev) { btn.addEventListener(ev, stop); });
+      btn.addEventListener("pointerdown", hit);
+      btn.addEventListener("click", function (e) { if (!e.detail) hit(e); });
     }
   });
 
