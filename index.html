@@ -28,61 +28,90 @@
   .stars span.on{opacity:1;transform:scale(1.08)}
   main{flex:1;min-height:0;position:relative}
   .screen{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;overflow:auto;padding:6px 2px}
-  .screen.on{display:flex;animation:in .35s ease}
+  .screen.on{display:flex;animation:in .3s ease}
   .screen.game{justify-content:flex-start}
   @keyframes in{from{transform:translateY(14px)}to{transform:none}}
   .card{background:rgba(20,28,58,.78);border:1px solid rgba(129,140,248,.22);border-radius:24px;padding:20px;backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
   h1{font-size:30px;line-height:1.05;margin:0 0 10px;letter-spacing:-1px}
-  h2{font-size:21px;margin:0 0 8px;letter-spacing:-.4px}
+  h2{font-size:21px;margin:0 0 6px;letter-spacing:-.4px}
   p{margin:0 0 10px;line-height:1.45;color:#c7d2fe;font-size:15px}
   .big{font-size:17px;color:#e6f0ff;font-weight:700}
   .hint{font-size:13px;color:#93a3cf;line-height:1.4}
-  .btn{
-    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-    padding:15px 18px;border-radius:16px;border:0;font:inherit;font-weight:800;font-size:16px;
-    background:linear-gradient(135deg,#7c5cff,#4c7dff);color:#fff;cursor:pointer;
-    box-shadow:0 14px 30px rgba(92,110,255,.35);transition:transform .12s;
-  }
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:16px;border:0;font:inherit;font-weight:800;font-size:16px;background:linear-gradient(135deg,#7c5cff,#4c7dff);color:#fff;cursor:pointer;box-shadow:0 14px 30px rgba(92,110,255,.35);transition:transform .12s}
   .btn:active{transform:scale(.975)}
   .btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;color:#c7d2fe;font-weight:700;font-size:14px;padding:12px}
-  .btn.small{width:auto;padding:11px 18px;font-size:14px;border-radius:13px}
-  .rowbtn{display:flex;gap:10px;margin-top:6px}
   .center{text-align:center}
-  .muted{color:#93a3cf}
-  .tag{display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.4);font-size:12px;font-weight:800;color:#c7bfff;letter-spacing:.3px}
   .emoji-xl{font-size:64px;line-height:1;margin-bottom:6px}
-  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:20;background:#0f1734;border:1px solid rgba(124,92,255,.5);padding:11px 16px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:20;background:#0f1734;border:1px solid rgba(124,92,255,.5);padding:11px 16px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:86%;text-align:center}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
 
-  /* снежинки */
-  .flake{position:absolute;top:-40px;font-size:28px;pointer-events:auto;cursor:pointer;will-change:transform;filter:drop-shadow(0 0 10px rgba(180,210,255,.8))}
+  #stage{position:relative;flex:1;margin-top:12px;min-height:300px;overflow:hidden;border-radius:20px;touch-action:none}
+  .hud{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:#c7d2fe;z-index:5;pointer-events:none}
+
+  .flake{position:absolute;top:-40px;font-size:30px;cursor:pointer;will-change:transform;filter:drop-shadow(0 0 10px rgba(180,210,255,.85));transition:transform linear}
   .flake.pop{animation:pop .25s forwards}
   @keyframes pop{to{transform:scale(1.9);opacity:0}}
-  #stage1{position:relative;flex:1;margin-top:12px;min-height:280px}
-  .hud{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#c7d2fe;z-index:5;padding:0 4px}
 
-  /* память */
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
   .cell{aspect-ratio:1/1;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(129,140,248,.25);display:grid;place-items:center;font-size:26px;cursor:pointer;transition:transform .15s,background .2s}
   .cell.flip{background:rgba(124,92,255,.28);border-color:rgba(124,92,255,.7);transform:scale(1.03)}
   .cell.done{opacity:.35;pointer-events:none;background:rgba(16,185,129,.22);border-color:rgba(16,185,129,.5)}
 
-  /* квиз */
   .opt{display:block;width:100%;text-align:left;padding:14px 15px;border-radius:15px;margin-top:9px;font:inherit;font-size:15px;font-weight:700;color:#e6ecff;background:rgba(255,255,255,.06);border:1px solid rgba(129,140,248,.25);cursor:pointer}
   .opt:active{transform:scale(.99)}
   .opt.picked{background:linear-gradient(135deg,rgba(124,92,255,.55),rgba(76,125,255,.45));border-color:rgba(160,150,255,.8)}
 
-  /* удержание */
-  .holdwrap{position:relative;display:grid;place-items:center;height:230px;margin:8px 0 4px}
-  .hold{width:132px;height:132px;border-radius:50%;border:0;font-size:54px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb84d 45%,#ff7a45);box-shadow:0 0 50px rgba(255,180,80,.55);cursor:pointer;transition:transform .12s}
-  .hold:active{transform:scale(.96)}
-  .ring{position:absolute;width:186px;height:186px;border-radius:50%;background:conic-gradient(#ffd166 var(--p,0deg),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 0)}
-  .percent{position:absolute;bottom:0;font-weight:800;color:#ffd166;font-size:14px}
+  .holdwrap{position:absolute;inset:0;display:grid;place-items:center}
+  .hold{width:136px;height:136px;border-radius:50%;border:0;font-size:56px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb84d 45%,#ff7a45);box-shadow:0 0 50px rgba(255,180,80,.55);cursor:pointer;touch-action:none;z-index:3}
+  .hold:active{transform:scale(.97)}
+  .ring{position:absolute;width:196px;height:196px;border-radius:50%;background:conic-gradient(#ffd166 var(--p,0deg),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 0);pointer-events:none;z-index:2}
+  .percent{position:absolute;bottom:8%;font-weight:800;color:#ffd166;font-size:15px;pointer-events:none}
 
-  /* финал */
+  /* ёлка */
+  .tree-big{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:150px;line-height:1;pointer-events:none;filter:drop-shadow(0 0 18px rgba(80,200,140,.25))}
+  .orn{position:absolute;font-size:26px;animation:pop2 .3s ease}
+  @keyframes pop2{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+  .tapzone{position:absolute;inset:0;z-index:2}
+
+  /* боулинг */
+  .lane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 0 14px}
+  .pins{display:flex;gap:18px;align-items:flex-end;height:120px}
+  .pin{width:22px;height:64px;border-radius:11px;background:linear-gradient(180deg,#fff,#cfd8ff);box-shadow:0 6px 16px rgba(0,0,0,.35);transition:.45s;position:relative}
+  .pin::before{content:"";position:absolute;top:14px;left:0;right:0;height:5px;background:#ff5d7a}
+  .pin.fall{transform:rotate(72deg) translate(14px,26px);opacity:.35}
+  .ball{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);font-size:34px;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  .throw{width:auto;padding:13px 26px}
+
+  /* звезда */
+  .flystar{position:absolute;font-size:46px;transition:transform .5s ease,left .5s ease,top .5s ease;cursor:pointer;filter:drop-shadow(0 0 16px rgba(255,220,120,.8))}
+  .flystar:active{transform:scale(.9)}
+
+  /* слово */
+  .word-row{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+  .slots{display:flex;gap:8px;font-size:26px;font-weight:800;letter-spacing:4px;color:#ffd166;min-height:40px}
+  .letters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .letter{width:58px;height:58px;border-radius:15px;border:1px solid rgba(129,140,248,.35);background:rgba(255,255,255,.07);font:inherit;font-size:24px;font-weight:800;color:#e6ecff;cursor:pointer}
+  .letter.shake{animation:sh .3s}
+  @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* колесо */
+  .wheel-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  .wheel{width:220px;height:220px;border-radius:50%;background:conic-gradient(#7c5cff 0 45deg,#4c7dff 45deg 90deg,#22c58b 90deg 135deg,#ffb84d 135deg 180deg,#ff5d7a 180deg 225deg,#7c5cff 225deg 270deg,#4c7dff 270deg 315deg,#22c58b 315deg 360deg);box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 0 0 8px rgba(11,16,38,.9);transition:transform 3s cubic-bezier(.2,.9,.2,1);position:relative}
+  .wheel::after{content:"🎁";position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+  .wheel-spin{transform:rotate(1440deg)}
+  .prediction{min-height:44px;text-align:center;font-weight:800;color:#ffe0a3;font-size:16px;line-height:1.35;padding:0 20px}
+
+  /* снеговик */
+  .snowman{position:absolute;inset:0;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:6px}
+  .sball{width:92px;height:92px;border-radius:50%;border:2px dashed rgba(200,220,255,.35);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:40px;cursor:pointer;transition:.25s}
+  .sball.done{border-style:solid;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.14)}
+  .sball:nth-child(1){width:120px;height:120px}
+  .sball:nth-child(2){width:92px;height:92px}
+  .sball:nth-child(3){width:66px;height:66px}
+
   #fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   .final{position:relative;z-index:2;text-align:center}
-  .code{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:16px;background:rgba(255,209,102,.14);border:1px dashed rgba(255,209,102,.6);font-weight:800;color:#ffe0a3;letter-spacing:.3px}
+  .code{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:16px;background:rgba(255,209,102,.14);border:1px dashed rgba(255,209,102,.6);font-weight:800;color:#ffe0a3}
 </style>
 </head>
 <body>
@@ -90,62 +119,27 @@
 <div class="app">
   <div class="top">
     <div class="logo"><span class="tree">🎄</span> НОВОГОДНИЙ КВЕСТ</div>
-    <div class="stars" id="stars">
-      <span data-s="1">⭐</span><span data-s="2">⭐</span><span data-s="3">⭐</span><span data-s="4">⭐</span>
-    </div>
+    <div class="stars" id="stars"><span data-s="1">⭐</span><span data-s="2">⭐</span><span data-s="3">⭐</span><span data-s="4">⭐</span></div>
   </div>
   <main>
     <section class="screen on" id="s-intro">
       <div class="card">
         <div class="emoji-xl">🎄✨</div>
         <h1>Привет, Алина!</h1>
-        <p>Дед Мороз потерял <b>4 звезды</b> для ёлки, и без них Новый год не наступит. Поможешь вернуть их?</p>
-        <p class="hint">4 мини-игры · примерно 3 минуты · без установки</p>
+        <p>Дед Мороз потерял <b>4 звезды</b> для ёлки. Верни их — и Новый год наступит.</p>
+        <p class="hint">Сегодня тебе выпадут <b>4 испытания из 10</b>. Проиграть нельзя — только пройти.</p>
         <button class="btn" id="startBtn">Начать квест 🚀</button>
       </div>
     </section>
 
-    <section class="screen game" id="s-game1">
+    <section class="screen game" id="s-game">
       <div class="card" style="padding:16px">
-        <h2>1. Поймай снежинки ❄️</h2>
-        <p class="hint">Тапай по снежинкам. Нужно поймать <b>12</b> за 20 секунд.</p>
+        <h2 id="gTitle">…</h2>
+        <p class="hint" id="gHint">…</p>
       </div>
-      <div id="stage1">
-        <div class="hud"><span id="catchCount">0 / 12</span><span id="timeLeft">20 c</span></div>
+      <div id="stage">
+        <div class="hud"><span id="gProgress">0 / 1</span><span id="gExtra"></span></div>
       </div>
-    </section>
-
-    <section class="screen game" id="s-game2">
-      <div class="card" style="padding:16px">
-        <h2>2. Найди пары шаров 🎈</h2>
-        <p class="hint">Открывай по два шарика. Найди все 6 пар.</p>
-      </div>
-      <div class="grid" id="memoGrid"></div>
-      <p class="hint center" style="margin-top:10px">Ходов: <b id="moves">0</b></p>
-    </section>
-
-    <section class="screen game" id="s-game3">
-      <div class="card" style="padding:16px">
-        <h2>3. Новогодний тест 🎁</h2>
-        <p class="hint" id="quizProgress">Вопрос 1 из 3</p>
-      </div>
-      <div class="card" style="margin-top:10px">
-        <p class="big" id="quizQ">…</p>
-        <div id="quizOpts"></div>
-      </div>
-    </section>
-
-    <section class="screen game" id="s-game4">
-      <div class="card" style="padding:16px">
-        <h2>4. Загадай желание 🌟</h2>
-        <p class="hint">Зажми звезду и держи, пока не заполнится круг. Отпустишь — начнём заново (желание не сработает!).</p>
-      </div>
-      <div class="holdwrap">
-        <div class="ring" id="holdRing"></div>
-        <button class="hold" id="holdBtn">🌟</button>
-        <div class="percent" id="holdPct">0%</div>
-      </div>
-      <p class="hint center" id="holdHint">Держи…</p>
     </section>
 
     <section class="screen" id="s-final">
@@ -153,12 +147,12 @@
       <div class="final">
         <div class="emoji-xl">🎉🎄🎉</div>
         <h1 style="font-size:26px">Ёлка спасена!</h1>
-        <p>Алина, ты справилась со всеми испытаниями — ёлка сияет, а Новый год официально спасён.</p>
-        <div class="card" style="margin-top:14px;text-align:left">
+        <p>Алина, все испытания позади — ёлка сияет, Новый год спасён.</p>
+        <div class="card" style="margin-top:12px;text-align:left">
           <p class="big" style="margin-bottom:6px">С Новым годом! 🥂</p>
-          <p>Пусть в новом году будет больше смешных моментов, спонтанных поездок и поводов улыбаться. И пусть желание, которое ты загадала, обязательно сбудется.</p>
-          <p class="hint">Секретный код квеста: <span class="code">Ёлка-то горит! 🎄</span></p>
-          <p class="hint">Скинь этот код тому, кто прислал тебе QR — он поймёт, что ты дошла до конца 😉</p>
+          <p>Пусть будет больше смешных моментов, спонтанных поездок и поводов улыбаться. И желание, которое ты загадала, обязательно сбудется.</p>
+          <p class="hint">Секретный код: <span class="code">Ёлка-то горит! 🎄</span></p>
+          <p class="hint">Скинь его тому, кто прислал QR — он поймёт, что ты дошла до конца 😉</p>
         </div>
         <button class="btn ghost" id="shareBtn" style="margin-top:12px">Поделиться кодом</button>
       </div>
@@ -170,36 +164,49 @@
 <script>
 (function () {
   "use strict";
-  var TOTAL_STARS = 4;
-  var stars = 0;
+  var TOTAL = 4;
+  var stars = 0, queue = [], current = null, timers = [];
+  var IS_QA = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /qa=/.test(location.search);
   var $ = function (id) { return document.getElementById(id); };
   var audio = null;
+
   function beep(freq, dur, type) {
     try {
       if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
       var o = audio.createOscillator(), g = audio.createGain();
       o.type = type || "sine"; o.frequency.value = freq;
-      g.gain.value = 0.06; o.connect(g); g.connect(audio.destination);
+      g.gain.value = 0.05; o.connect(g); g.connect(audio.destination);
       o.start(); o.stop(audio.currentTime + (dur || 0.12));
     } catch (e) {}
   }
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
   function toast(text, ms) {
     var t = $("toast"); t.textContent = text; t.classList.add("on");
-    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, ms || 1800);
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, ms || 1900);
   }
   function show(id) {
     document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("on"); });
     $(id).classList.add("on");
   }
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function every(fn, ms) { var t = setInterval(fn, ms); timers.push(t); return t; }
+  function clearTimers() { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers = []; }
   function addStar() {
-    stars = Math.min(TOTAL_STARS, stars + 1);
-    var items = document.querySelectorAll("#stars span");
-    items.forEach(function (s, i) { s.classList.toggle("on", i < stars); });
-    beep(880, .12); setTimeout(function(){beep(1180,.16);},90); buzz(30);
+    stars = Math.min(TOTAL, stars + 1);
+    document.querySelectorAll("#stars span").forEach(function (s, i) { s.classList.toggle("on", i < stars); });
+    beep(880, .12); later(function () { beep(1180, .16); }, 90); buzz(30);
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function progress(cur, max, extra) {
+    $("gProgress").textContent = cur + " / " + max;
+    $("gExtra").textContent = extra || "";
   }
 
-  /* ---------- фон: снег ---------- */
+  /* ---------- фон ---------- */
   var sc = $("snow"), sx = sc.getContext("2d"), flakes = [];
   function resize() {
     sc.width = innerWidth * devicePixelRatio; sc.height = innerHeight * devicePixelRatio;
@@ -207,193 +214,364 @@
     sx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
   }
   resize(); addEventListener("resize", resize);
-  for (var i = 0; i < 70; i++) flakes.push({ x: Math.random()*innerWidth, y: Math.random()*innerHeight, r: 1+Math.random()*2.2, s: .3+Math.random()*1.1, d: Math.random()*6.28 });
+  for (var i = 0; i < 70; i++) flakes.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 2.2, s: .3 + Math.random() * 1.1, d: Math.random() * 6.28 });
   function snowLoop() {
-    sx.clearRect(0,0,innerWidth,innerHeight);
+    sx.clearRect(0, 0, innerWidth, innerHeight);
     sx.fillStyle = "rgba(200,220,255,.75)";
     flakes.forEach(function (f) {
-      f.y += f.s; f.x += Math.sin((f.y+f.d)/40)*0.35;
-      if (f.y > innerHeight+5) { f.y = -5; f.x = Math.random()*innerWidth; }
+      f.y += f.s; f.x += Math.sin((f.y + f.d) / 40) * 0.35;
+      if (f.y > innerHeight + 5) { f.y = -5; f.x = Math.random() * innerWidth; }
       sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill();
     });
     requestAnimationFrame(snowLoop);
   }
-  snowLoop();
+  if (!IS_QA) snowLoop();
 
-  /* ---------- 1: снежинки ---------- */
-  var g1 = { caught: 0, left: 20, timer: null, spawner: null, running: false };
-  function startGame1() {
-    show("s-game1");
-    g1.caught = 0; g1.left = 20; g1.running = true;
-    $("catchCount").textContent = "0 / 12"; $("timeLeft").textContent = "20 c";
-    var stage = $("stage1");
-    stage.querySelectorAll(".flake").forEach(function (f) { f.remove(); });
-    clearInterval(g1.timer); clearInterval(g1.spawner);
-    g1.timer = setInterval(function () {
-      g1.left--; $("timeLeft").textContent = g1.left + " c";
-      if (g1.left <= 0) endGame1(false);
-    }, 1000);
-    g1.spawner = setInterval(function () {
-      if (!g1.running) return;
-      var f = document.createElement("div");
-      f.className = "flake"; f.textContent = Math.random() < .18 ? "✨" : "❄️";
-      f.style.left = (6 + Math.random() * 84) + "%";
-      var dur = 2.4 + Math.random() * 2.2;
-      f.style.transition = "transform " + dur + "s linear";
-      stage.appendChild(f);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { f.style.transform = "translateY(" + (stage.clientHeight + 60) + "px) rotate(200deg)"; }); });
-      f.addEventListener("transitionend", function () { f.remove(); });
-      f.addEventListener("pointerdown", function (ev) {
-        ev.preventDefault();
-        if (f.dataset.hit) return; f.dataset.hit = "1";
-        f.classList.add("pop");
-        g1.caught++;
-        $("catchCount").textContent = g1.caught + " / 12";
-        beep(660 + Math.min(8, g1.caught) * 40, .07, "triangle"); buzz(12);
-        setTimeout(function(){ f.remove(); }, 240);
-        if (g1.caught >= 12) { endGame1(true); }
+  /* ================= ИГРЫ ================= */
+  var GAMES = [];
+
+  /* 1. снежинки */
+  GAMES.push({
+    title: "Поймай снежинки ❄️",
+    hint: "Тапай по снежинкам. Нужно поймать 12 — без таймера, спешить некуда.",
+    mount: function (stage, done) {
+      var caught = 0;
+      progress(0, 12);
+      every(function () {
+        var f = document.createElement("div");
+        f.className = "flake"; f.textContent = Math.random() < .18 ? "✨" : "❄️";
+        f.style.left = (6 + Math.random() * 84) + "%";
+        var dur = 3.2 + Math.random() * 2.6;
+        f.style.transitionDuration = dur + "s";
+        stage.appendChild(f);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { f.style.transform = "translateY(" + (stage.clientHeight + 80) + "px) rotate(200deg)"; }); });
+        f.addEventListener("transitionend", function () { f.remove(); });
+        f.addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();
+          if (f.dataset.hit) return; f.dataset.hit = "1";
+          f.classList.add("pop");
+          caught++; progress(caught, 12);
+          beep(640 + Math.min(10, caught) * 35, .07, "triangle"); buzz(12);
+          setTimeout(function () { f.remove(); }, 240);
+          if (caught >= 12) done();
+        });
+      }, 420);
+    }
+  });
+
+  /* 2. пары */
+  GAMES.push({
+    title: "Найди пары шаров 🎈",
+    hint: "Открывай по два шарика. Найди все 6 пар.",
+    mount: function (stage, done) {
+      var EMO = ["🎁", "⛄", "🔔", "🍊", "🎉", "🕯️"];
+      var deck = shuffle(EMO.concat(EMO));
+      var first = null, busy = false, found = 0, moves = 0;
+      var grid = document.createElement("div");
+      grid.className = "grid";
+      stage.appendChild(grid);
+      progress(0, 6);
+      deck.forEach(function (emo) {
+        var b = document.createElement("button");
+        b.className = "cell"; b.dataset.emo = emo;
+        b.onclick = function () {
+          if (busy || b.classList.contains("flip") || b.classList.contains("done")) return;
+          b.classList.add("flip"); b.textContent = b.dataset.emo; beep(520, .06, "square");
+          if (!first) { first = b; return; }
+          moves++;
+          var a = first, c = b; first = null;
+          if (a.dataset.emo === c.dataset.emo) {
+            a.classList.add("done"); c.classList.add("done");
+            found++; progress(found, 6, "ходов: " + moves);
+            beep(780, .1);
+            if (found === 6) done();
+          } else {
+            busy = true; beep(240, .12, "sawtooth");
+            later(function () { a.classList.remove("flip"); c.classList.remove("flip"); a.textContent = ""; c.textContent = ""; busy = false; }, 620);
+          }
+        };
+        grid.appendChild(b);
       });
-    }, 380);
-  }
-  function endGame1(win) {
-    if (!g1.running) return;
-    g1.running = false; clearInterval(g1.timer); clearInterval(g1.spawner);
-    $("stage1").querySelectorAll(".flake").forEach(function (f) { f.remove(); });
-    if (win) { addStar(); toast("Звезда 1 из 4 поймана! ❄️"); setTimeout(startGame2, 700); }
-    else {
-      toast("Чуть-чуть не успела! Дадим ещё попытку 🙂", 1500);
-      setTimeout(function () { startGame1(); }, 1400);
     }
-  }
+  });
 
-  /* ---------- 2: пары ---------- */
-  var EMO = ["🎁","⛄","🔔","🍊","🎉","🕯️"];
-  var memo = { first: null, busy: false, found: 0, moves: 0 };
-  function startGame2() {
-    show("s-game2");
-    var deck = EMO.concat(EMO).sort(function () { return Math.random() - .5; });
-    memo = { first: null, busy: false, found: 0, moves: 0 };
-    $("moves").textContent = "0";
-    var grid = $("memoGrid"); grid.innerHTML = "";
-    deck.forEach(function (emo) {
-      var b = document.createElement("button");
-      b.className = "cell"; b.dataset.emo = emo; b.textContent = "";
-      b.onclick = function () { flip(b); };
-      grid.appendChild(b);
-    });
-  }
-  function flip(cell) {
-    if (memo.busy || cell.classList.contains("flip") || cell.classList.contains("done")) return;
-    cell.classList.add("flip"); cell.textContent = cell.dataset.emo; beep(520, .06, "square");
-    if (!memo.first) { memo.first = cell; return; }
-    memo.moves++; $("moves").textContent = memo.moves;
-    var a = memo.first, b = cell; memo.first = null;
-    if (a.dataset.emo === b.dataset.emo) {
-      a.classList.add("done"); b.classList.add("done"); memo.found++;
-      beep(780, .1);
-      if (memo.found === 6) { addStar(); toast("Звезда 2 из 4! Шары в порядке 🎈"); setTimeout(startGame3, 700); }
-    } else {
-      memo.busy = true; beep(240, .12, "sawtooth");
-      setTimeout(function () {
-        a.classList.remove("flip"); b.classList.remove("flip");
-        a.textContent = ""; b.textContent = ""; memo.busy = false;
-      }, 620);
+  /* 3. квиз */
+  GAMES.push({
+    title: "Новогодний тест 🎁",
+    hint: "Три вопроса. Правильных ответов нет — просто выбери тот, что ближе.",
+    mount: function (stage, done) {
+      var QUIZ = [
+        { q: "Что Дед Мороз делает в 3 часа ночи?", o: ["Спит, как все нормальные деды", "Проверяет, кто не спал и видел подарки", "Смотрит сериалы под оливье"] },
+        { q: "Самый новогодний звук?", o: ["Бой курантов", "Хруст снега", "Щелчок открываемой банки мандаринов"] },
+        { q: "Ты загадываешь желание в 23:59. Что дальше?", o: ["Оно обязательно сбудется", "Сбудется, если не забыть его к утру", "Ты уже забыла, что загадала"] }
+      ];
+      var idx = 0;
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 2px";
+      stage.appendChild(wrap);
+      function render() {
+        progress(idx + 1, QUIZ.length);
+        wrap.innerHTML = "";
+        var item = QUIZ[idx];
+        var q = document.createElement("p"); q.className = "big"; q.textContent = item.q; wrap.appendChild(q);
+        var lock = false;
+        item.o.forEach(function (text, i) {
+          var b = document.createElement("button"); b.className = "opt"; b.textContent = text;
+          b.onclick = function () {
+            if (lock) return; lock = true; b.classList.add("picked"); beep(700, .08);
+            toast(["Зачёт ✅", "Принято 😄", "Хороший выбор ✨"][i % 3], 1200);
+            later(function () {
+              idx++;
+              if (idx >= QUIZ.length) done(); else render();
+            }, 750);
+          };
+          wrap.appendChild(b);
+        });
+      }
+      render();
     }
-  }
+  });
 
-  /* ---------- 3: квиз ---------- */
-  var QUIZ = [
-    {
-      q: "Что Дед Мороз делает в 3 часа ночи?",
-      opts: ["Спит, как все нормальные деды", "Проверяет, кто не спал и видел подарки", "Смотрит сериалы под оливье"],
-      reacts: ["Скучный вариант, но правильный 😴", "Именно! Поэтому не подглядывай 👀", "И это тоже, но под оливье — святое 🥗"]
-    },
-    {
-      q: "Самый новогодний звук?",
-      opts: ["Бой курантов", "Хруст снега", "Щелчок открываемой банки мандаринов"],
-      reacts: ["Классика 🕛", "Тоже топ, особенно в 2 ночи ❄️", "Вот это по-нашему! 🍊"]
-    },
-    {
-      q: "Ты загадываешь желание в 23:59. Что происходит дальше?",
-      opts: ["Оно обязательно сбудется", "Оно сбудется, если не забыть его к утру", "Ты уже забыла, что загадала"],
-      reacts: ["Правильная вера ✨", "Самый честный ответ 💫", "Все мы немного ты в этот момент 😄"]
+  /* 4. желание */
+  GAMES.push({
+    title: "Загадай желание 🌟",
+    hint: "Зажми звезду и держи. Можно отпускать — прогресс не сбросится, просто продолжай.",
+    mount: function (stage, done) {
+      var wrap = document.createElement("div"); wrap.className = "holdwrap";
+      var ring = document.createElement("div"); ring.className = "ring";
+      var btn = document.createElement("button"); btn.className = "hold"; btn.textContent = "🌟";
+      var pctEl = document.createElement("div"); pctEl.className = "percent"; pctEl.textContent = "0%";
+      wrap.appendChild(ring); wrap.appendChild(btn); wrap.appendChild(pctEl);
+      stage.appendChild(wrap);
+      var t = 0, timer = null, finished = false;
+      function tick() {
+        t += 50;
+        var pct = Math.min(100, Math.round(t / 4000 * 100));
+        pctEl.textContent = pct + "%";
+        ring.style.setProperty("--p", (pct * 3.6) + "deg");
+        progress(0, 1, pct + "%");
+        if (pct >= 100 && !finished) { finished = true; stop(); beep(1046, .2); buzz([30, 60, 30]); done(); }
+      }
+      function start(e) {
+        if (e) e.preventDefault();
+        if (finished || timer) return;
+        beep(420, .1);
+        timer = setInterval(tick, 50);
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      btn.addEventListener("pointerdown", start);
+      ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(function (ev) { btn.addEventListener(ev, stop); });
     }
-  ];
-  var quiz = { i: 0 };
-  function startGame3() {
-    show("s-game3"); quiz.i = 0; renderQuiz();
-  }
-  function renderQuiz() {
-    var item = QUIZ[quiz.i];
-    $("quizProgress").textContent = "Вопрос " + (quiz.i + 1) + " из " + QUIZ.length;
-    $("quizQ").textContent = item.q;
-    var box = $("quizOpts"); box.innerHTML = "";
-    item.opts.forEach(function (text, idx) {
-      var b = document.createElement("button");
-      b.className = "opt"; b.type = "button"; b.textContent = text;
-      b.onclick = function () {
-        if (box.dataset.lock) return;
-        box.dataset.lock = "1"; b.classList.add("picked");
-        beep(700, .08);
-        toast(item.reacts[idx] || "Принято 😄", 2000);
-        setTimeout(function () {
-          box.dataset.lock = "";
-          quiz.i++;
-          if (quiz.i >= QUIZ.length) { addStar(); toast("Звезда 3 из 4! Ты знаешь толк в НГ 🎁"); setTimeout(startGame4, 700); }
-          else renderQuiz();
-        }, 900);
+  });
+
+  /* 5. наряди ёлку */
+  GAMES.push({
+    title: "Наряди ёлку 🎄",
+    hint: "Тапай по экрану — вешай игрушки. Нужно 7 штук.",
+    mount: function (stage, done) {
+      var tree = document.createElement("div"); tree.className = "tree-big"; tree.textContent = "🌲";
+      var zone = document.createElement("div"); zone.className = "tapzone";
+      stage.appendChild(tree); stage.appendChild(zone);
+      var ORN = ["🔴", "🟡", "🔵", "🟢", "🟣", "⭐", "🔔", "🍬"];
+      var n = 0; progress(0, 7);
+      zone.onpointerdown = function (ev) {
+        if (n >= 7) return;
+        var r = stage.getBoundingClientRect();
+        var x = ev.clientX - r.left, y = ev.clientY - r.top;
+        var o = document.createElement("div");
+        o.className = "orn"; o.textContent = ORN[n % ORN.length];
+        o.style.left = Math.max(8, Math.min(r.width - 30, x - 12)) + "px";
+        o.style.top = Math.max(50, Math.min(r.height - 40, y - 12)) + "px";
+        stage.appendChild(o);
+        n++; progress(n, 7);
+        beep(520 + n * 60, .08); buzz(10);
+        if (n >= 7) done();
       };
-      box.appendChild(b);
-    });
-  }
+    }
+  });
 
-  /* ---------- 4: удержание ---------- */
-  var hold = { t: 0, timer: null, active: false, done: false };
-  function startGame4() {
-    show("s-game4");
-    hold = { t: 0, timer: null, active: false, done: false };
-    $("holdPct").textContent = "0%"; $("holdHint").textContent = "Держи…";
-    $("holdRing").style.setProperty("--p", "0deg");
+  /* 6. боулинг */
+  GAMES.push({
+    title: "Снежный боулинг 🎳",
+    hint: "Бросай снежок — сбей три кегли. Промахнуться нельзя, но можно бросать сколько угодно.",
+    mount: function (stage, done) {
+      var lane = document.createElement("div"); lane.className = "lane";
+      var pinsBox = document.createElement("div"); pinsBox.className = "pins";
+      var pins = [0, 1, 2].map(function () { var p = document.createElement("div"); p.className = "pin"; pinsBox.appendChild(p); return p; });
+      var ball = document.createElement("div"); ball.className = "ball"; ball.textContent = "⚪";
+      var btn = document.createElement("button"); btn.className = "btn throw"; btn.textContent = "Бросить снежок ❄️";
+      lane.appendChild(pinsBox); stage.appendChild(lane); stage.appendChild(ball); stage.appendChild(btn);
+      btn.style.position = "absolute"; btn.style.left = "50%"; btn.style.transform = "translateX(-50%)"; btn.style.bottom = "6px"; btn.style.width = "auto";
+      var left = 3; progress(0, 3);
+      btn.onclick = function () {
+        if (!left) return;
+        var target = pins.find(function (p) { return !p.classList.contains("fall"); });
+        if (!target) return;
+        btn.disabled = true;
+        var r = stage.getBoundingClientRect();
+        var pr = target.getBoundingClientRect();
+        ball.style.transition = "transform .45s cubic-bezier(.4,0,.2,1)";
+        ball.style.transform = "translate(" + (pr.left - r.left - r.width / 2 + 11) + "px," + (pr.top - r.top - stage.clientHeight + 52) + "px) rotate(360deg)";
+        beep(300, .1, "triangle");
+        later(function () {
+          target.classList.add("fall"); buzz(25); beep(180, .1, "square");
+          left--; progress(3 - left, 3);
+          ball.style.transition = "none";
+          ball.style.transform = "translateX(-50%)";
+          btn.disabled = false;
+          if (!left) { btn.textContent = "Все кегли! 🎉"; later(done, 500); }
+        }, 460);
+      };
+    }
+  });
+
+  /* 7. поймай звезду */
+  GAMES.push({
+    title: "Поймай звезду ⭐",
+    hint: "Звезда прыгает по экрану. Поймай её 5 раз.",
+    mount: function (stage, done) {
+      var star = document.createElement("div"); star.className = "flystar"; star.textContent = "⭐";
+      stage.appendChild(star);
+      var caught = 0; progress(0, 5);
+      function place() {
+        var r = stage.getBoundingClientRect();
+        star.style.left = Math.max(10, Math.random() * (r.width - 60)) + "px";
+        star.style.top = Math.max(40, Math.random() * (r.height - 80)) + "px";
+      }
+      place();
+      star.onpointerdown = function (e) {
+        e.preventDefault();
+        caught++; progress(caught, 5);
+        beep(760 + caught * 60, .09); buzz(12);
+        if (caught >= 5) { star.remove(); done(); return; }
+        place();
+      };
+    }
+  });
+
+  /* 8. слово */
+  GAMES.push({
+    title: "Поймай слово ❄️",
+    hint: "Нажимай буквы по порядку. Ошибка не страшна — просто попробуй ещё.",
+    mount: function (stage, done) {
+      var WORD = "СНЕГ".split("");
+      var wrap = document.createElement("div"); wrap.className = "word-row";
+      var slots = document.createElement("div"); slots.className = "slots"; slots.textContent = "· · · ·";
+      var letters = document.createElement("div"); letters.className = "letters";
+      wrap.appendChild(slots); wrap.appendChild(letters); stage.appendChild(wrap);
+      var pos = 0; progress(0, WORD.length);
+      shuffle(WORD.concat(["А", "Л", "И"])).forEach(function (ch) {
+        var b = document.createElement("button"); b.className = "letter"; b.textContent = ch;
+        b.onclick = function () {
+          if (ch === WORD[pos]) {
+            pos++; slots.textContent = WORD.slice(0, pos).join(" ") + (pos < WORD.length ? " · ·" : "");
+            progress(pos, WORD.length);
+            b.disabled = true; b.style.opacity = ".35";
+            beep(560 + pos * 80, .09); buzz(10);
+            if (pos >= WORD.length) later(done, 450);
+          } else {
+            b.classList.add("shake"); beep(200, .1, "sawtooth");
+            later(function () { b.classList.remove("shake"); }, 320);
+          }
+        };
+        letters.appendChild(b);
+      });
+    }
+  });
+
+  /* 9. колесо предсказаний */
+  GAMES.push({
+    title: "Колесо предсказаний 🎡",
+    hint: "Крути колесо — оно выдаст предсказание на год.",
+    mount: function (stage, done) {
+      var PRED = [
+        "Тебя ждёт поездка, о которой будешь вспоминать весь год 🌍",
+        "Найдёшь занятие, от которого загорятся глаза ✨",
+        "Кто-то будет смешить тебя чаще, чем обычно 😄",
+        "Получится то, что давно откладывала 💪",
+        "Будет много мандаринов и мало поводов грустить 🍊",
+        "Появится новый друг или вернётся старый 🤝",
+        "Ты удивишь себя — в хорошем смысле 🌟",
+        "Год принесёт что-то неожиданное и классное 🎁"
+      ];
+      var wrap = document.createElement("div"); wrap.className = "wheel-wrap";
+      var wheel = document.createElement("div"); wheel.className = "wheel";
+      var pred = document.createElement("div"); pred.className = "prediction"; pred.textContent = "Нажми, чтобы крутить";
+      var btn = document.createElement("button"); btn.className = "btn"; btn.style.width = "auto"; btn.style.padding = "13px 26px"; btn.textContent = "Крутить 🎡";
+      wrap.appendChild(wheel); wrap.appendChild(pred); wrap.appendChild(btn); stage.appendChild(wrap);
+      var spun = 0; progress(0, 1);
+      btn.onclick = function () {
+        if (spun) return; spun = 1; btn.disabled = true;
+        var angle = 1440 + Math.floor(Math.random() * 720);
+        wheel.style.transform = "rotate(" + angle + "deg)";
+        beep(320, .2, "triangle"); buzz(20);
+        later(function () {
+          pred.textContent = PRED[Math.floor(Math.random() * PRED.length)];
+          progress(1, 1);
+          beep(880, .15); buzz([20, 40, 20]);
+          later(done, 900);
+        }, 3100);
+      };
+    }
+  });
+
+  /* 10. снеговик */
+  GAMES.push({
+    title: "Слепи снеговика ⛄",
+    hint: "Нажимай на круги снизу вверх — собери снеговика.",
+    mount: function (stage, done) {
+      var wrap = document.createElement("div"); wrap.className = "snowman";
+      var balls = [0, 1, 2].map(function (i) {
+        var b = document.createElement("button");
+        b.className = "sball"; b.textContent = ["⚪", "⚪", "⚪"][i];
+        b.style.order = String(i);
+        wrap.appendChild(b);
+        return b;
+      });
+      stage.appendChild(wrap);
+      var step = 0; progress(0, 3);
+      balls.forEach(function (b, i) {
+        b.onclick = function () {
+          if (i !== step) { beep(220, .1, "sawtooth"); b.classList.add("shake"); later(function(){b.classList.remove("shake");},300); return; }
+          b.classList.add("done"); b.textContent = i === 2 ? "⛄" : "⚪";
+          step++; progress(step, 3);
+          beep(600 + step * 90, .1); buzz(10);
+          if (step >= 3) later(done, 450);
+        };
+      });
+    }
+  });
+
+  /* ================= ЗАПУСК ================= */
+  function startRun() {
+    queue = shuffle(GAMES.map(function (g, i) { return i; })).slice(0, TOTAL);
+    stars = 0; current = 0;
+    document.querySelectorAll("#stars span").forEach(function (s) { s.classList.remove("on"); });
+    nextGame();
   }
-  function holdStart(ev) {
-    if (hold.done) return;
-    ev.preventDefault();
-    if (hold.active) return;
-    hold.active = true;
-    beep(420, .1);
-    hold.timer = setInterval(function () {
-      hold.t += 60;
-      var pct = Math.min(100, Math.round(hold.t / 4000 * 100));
-      $("holdPct").textContent = pct + "%";
-      $("holdRing").style.setProperty("--p", (pct * 3.6) + "deg");
-      if (pct < 40) $("holdHint").textContent = "Держи… желание почти началось";
-      else if (pct < 80) $("holdHint").textContent = "Не отпускай! Осталось чуть-чуть";
-      else $("holdHint").textContent = "Ещё секунду…";
-      if (hold.t >= 4000) finishGame4();
-    }, 60);
-  }
-  function holdEnd() {
-    if (!hold.active) return;
-    hold.active = false; clearInterval(hold.timer);
-    if (hold.done) return;
-    hold.t = 0; $("holdPct").textContent = "0%"; $("holdRing").style.setProperty("--p", "0deg");
-    $("holdHint").textContent = "Отпустила — желание сбросилось! Держи до конца 😄";
-    beep(180, .2, "sawtooth"); buzz([20, 40, 20]);
-  }
-  function finishGame4() {
-    if (hold.done) return;
-    hold.done = true; hold.active = false; clearInterval(hold.timer);
-    $("holdPct").textContent = "100%"; $("holdRing").style.setProperty("--p", "360deg");
-    $("holdHint").textContent = "Желание загадано ✨";
-    addStar(); buzz([30, 60, 30]);
-    setTimeout(function () { show("s-final"); startFireworks(); celebrate(); }, 800);
+  function nextGame() {
+    clearTimers();
+    if (current >= queue.length) { show("s-final"); startFireworks(); celebrate(); return; }
+    var game = GAMES[queue[current]];
+    current++;
+    var stage = $("stage");
+    stage.innerHTML = '<div class="hud"><span id="gProgress">0 / 1</span><span id="gExtra"></span></div>';
+    $("gTitle").textContent = game.title;
+    $("gHint").textContent = game.hint;
+    show("s-game");
+    var finished = false;
+    game.mount(stage, function () {
+      if (finished) return; finished = true;
+      addStar();
+      toast("Звезда " + stars + " из " + TOTAL + " ✨", 1500);
+      later(function () { nextGame(); }, 900);
+    });
   }
 
   /* ---------- финал ---------- */
-  var fw = null;
   function startFireworks() {
-    var c = $("fireworks"); var ctx = c.getContext("2d");
-    function size() { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+    var c = $("fireworks"), ctx = c.getContext("2d");
+    function size() { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
     size(); addEventListener("resize", size);
     var parts = [];
     function burst(x, y) {
@@ -403,9 +581,9 @@
         parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, hue: hue + Math.random() * 40 });
       }
     }
-    var timer = setInterval(function () { burst(Math.random() * innerWidth, innerHeight * (0.18 + Math.random() * 0.35)); }, 900);
+    every(function () { burst(Math.random() * innerWidth, innerHeight * (0.18 + Math.random() * 0.35)); }, 900);
     burst(innerWidth * 0.5, innerHeight * 0.3);
-    function loop() {
+    (function loop() {
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       parts.forEach(function (p) {
         p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.99; p.vy *= 0.99; p.life -= 0.012;
@@ -415,23 +593,23 @@
         ctx.arc(p.x, p.y, 2.2, 0, 6.283); ctx.fill();
       });
       parts = parts.filter(function (p) { return p.life > 0; });
-      fw = requestAnimationFrame(loop);
-    }
-    loop();
-    setTimeout(function () { clearInterval(timer); }, 9000);
+      requestAnimationFrame(loop);
+    })();
   }
-  function celebrate() { beep(660,.12); setTimeout(function(){beep(880,.12);},140); setTimeout(function(){beep(1046,.2);},290); buzz([40,80,40]); }
+  function celebrate() { beep(660, .12); later(function(){beep(880,.12);},140); later(function(){beep(1046,.2);},290); buzz([40, 80, 40]); }
 
-  /* ---------- управление ---------- */
-  $("startBtn").onclick = function () { beep(600,.1); startGame1(); };
-  $("holdBtn").addEventListener("pointerdown", holdStart);
-  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { $("holdBtn").addEventListener(ev, holdEnd); });
+  $("startBtn").onclick = function () { beep(600, .1); startRun(); };
   $("shareBtn").onclick = function () {
     var text = "Ёлка-то горит! 🎄 (прошла новогодний квест)";
-    if (navigator.share) navigator.share({ text: text }).catch(function(){});
-    else { navigator.clipboard && navigator.clipboard.writeText(text); toast("Код скопирован!", 1600); }
+    if (navigator.share) navigator.share({ text: text }).catch(function () {});
+    else if (navigator.clipboard) { navigator.clipboard.writeText(text); toast("Код скопирован!", 1600); }
   };
 
+  // отладочный переход к игре: только локально
+  if (IS_QA) {
+    var qa = (location.search.match(/qa=(\d+)/) || [])[1];
+    if (qa) setTimeout(function () { queue = [Number(qa)]; current = 0; nextGame(); }, 200);
+  }
 })();
 </script>
 </body>
