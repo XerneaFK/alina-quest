@@ -96,7 +96,7 @@
 
   /* колесо */
   .wheel-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-  .wheel{width:220px;height:220px;border-radius:50%;background:conic-gradient(#7c5cff 0 45deg,#4c7dff 45deg 90deg,#22c58b 90deg 135deg,#ffb84d 135deg 180deg,#ff5d7a 180deg 225deg,#7c5cff 225deg 270deg,#4c7dff 270deg 315deg,#22c58b 315deg 360deg);box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 0 0 8px rgba(11,16,38,.9);transition:transform 3s cubic-bezier(.2,.9,.2,1);position:relative}
+  .wheel{width:220px;height:220px;border-radius:50%;box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 0 0 8px rgba(11,16,38,.9);transition:transform 3s cubic-bezier(.2,.9,.2,1);position:relative}
   .wheel::after{content:"🎁";position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
   .wheel-spin{transform:rotate(1440deg)}
   .prediction{min-height:44px;text-align:center;font-weight:800;color:#ffe0a3;font-size:16px;line-height:1.35;padding:0 20px}
@@ -129,7 +129,7 @@
   .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:340px;margin:4px auto 0}
   .legend-item{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(129,140,248,.2);font-size:10px;font-weight:700;color:#c7d2fe}
   .legend-item span{font-size:15px}
-  .legend-item.win{background:rgba(255,209,102,.2);border-color:rgba(255,209,102,.7);color:#ffe0a3}
+  .legend-item.win{transform:translateY(-2px) scale(1.04);color:#fff}
 
   .next-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,10,24,.72);backdrop-filter:blur(6px);z-index:15;padding:20px}
   .next-overlay.show{display:flex;animation:in .25s ease}
@@ -137,6 +137,8 @@
   .next-card .emoji-xl{font-size:56px}
   .next-card .big{font-size:20px;margin-bottom:4px}
   .next-card .hint{margin-bottom:16px}
+  .countdown-pill{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:12;background:rgba(12,18,40,.92);border:1px solid rgba(129,140,248,.4);border-radius:18px;padding:16px 22px;text-align:center;font-weight:800;font-size:15px;color:#e6ecff;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .countdown-pill span{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:#93a3cf}
 </style>
 </head>
 <body>
@@ -599,24 +601,30 @@
     hint: "Стрелка покажет, что тебя ждёт. Крути и читай подпись стороны.",
     mount: function (stage, done) {
       var SECTORS = [
-        { label: "Подарок", emoji: "🎁", text: "Тебя ждёт подарок — возможно, неожиданный, но точно в тему." },
-        { label: "Поездка", emoji: "✈️", text: "Будет поездка, о которой ты будешь вспоминать весь год." },
-        { label: "Друзья", emoji: "🤝", text: "Появится новый друг или вернётся старый." },
-        { label: "Учёба", emoji: "📚", text: "Получится то, что давно откладывала — и без мучений." },
-        { label: "Сюрприз", emoji: "✨", text: "Случится что-то неожиданное и очень приятное." },
-        { label: "Веселье", emoji: "😄", text: "Кто-то будет смешить тебя чаще, чем обычно." },
-        { label: "Здоровье", emoji: "🍊", text: "Больше мандаринов, меньше поводов грустить." },
-        { label: "Мечта", emoji: "🌟", text: "Ты удивишь себя — в самом хорошем смысле." }
+        { label: "Подарок", emoji: "🎁", color: "#7c5cff", text: "Тебя ждёт подарок — возможно, неожиданный, но точно в тему." },
+        { label: "Поездка", emoji: "✈️", color: "#4c7dff", text: "Будет поездка, о которой ты будешь вспоминать весь год." },
+        { label: "Друзья", emoji: "🤝", color: "#22c58b", text: "Появится новый друг или вернётся старый." },
+        { label: "Учёба", emoji: "📚", color: "#ffb84d", text: "Получится то, что давно откладывала — и без мучений." },
+        { label: "Сюрприз", emoji: "✨", color: "#ff5d7a", text: "Случится что-то неожиданное и очень приятное." },
+        { label: "Веселье", emoji: "😄", color: "#ff8a5c", text: "Кто-то будет смешить тебя чаще, чем обычно." },
+        { label: "Здоровье", emoji: "🍊", color: "#38bdf8", text: "Больше мандаринов, меньше поводов грустить." },
+        { label: "Мечта", emoji: "🌟", color: "#a3e635", text: "Ты удивишь себя — в самом хорошем смысле." }
       ];
       var wrap = document.createElement("div"); wrap.className = "wheel-wrap";
       var arrow = document.createElement("div"); arrow.className = "wheel-arrow"; arrow.textContent = "▼";
       var wheel = document.createElement("div"); wheel.className = "wheel";
+      wheel.style.background = "conic-gradient(" + SECTORS.map(function (x, i) {
+        return x.color + " " + (i * 45) + "deg " + ((i + 1) * 45) + "deg";
+      }).join(",") + ")";
       var box = document.createElement("div"); box.className = "wheel-box";
       box.appendChild(arrow); box.appendChild(wheel);
       var legend = document.createElement("div"); legend.className = "legend";
       SECTORS.forEach(function (s) {
         var item = document.createElement("div"); item.className = "legend-item";
         item.innerHTML = "<span>" + s.emoji + "</span>" + s.label;
+        item.style.background = s.color + "26";
+        item.style.borderColor = s.color + "80";
+        item.style.color = "#ffffff";
         legend.appendChild(item);
       });
       var pred = document.createElement("div"); pred.className = "prediction"; pred.textContent = "Нажми, чтобы крутить";
@@ -632,7 +640,11 @@
         beep(320, .2, "triangle"); buzz(20);
         later(function () {
           var s = SECTORS[idx];
-          legend.children[idx].classList.add("win");
+          var winItem = legend.children[idx];
+          winItem.classList.add("win");
+          winItem.style.background = s.color + "66";
+          winItem.style.borderColor = s.color;
+          winItem.style.boxShadow = "0 0 18px " + s.color;
           pred.textContent = s.emoji + " " + s.text;
           progress(1, 1, s.label);
           beep(880, .15); buzz([20, 40, 20]);
@@ -670,6 +682,25 @@
   });
 
   /* ================= ПЕРЕХОД ДАЛЬШЕ ================= */
+  function countdownToNext(sec) {
+    var left = sec;
+    var stage = $("stage");
+    var pill = document.createElement("div");
+    pill.className = "countdown-pill";
+    stage.appendChild(pill);
+    function paint() {
+      pill.innerHTML = "⭐ Звезда " + stars + " из " + TOTAL +
+        "<span>Следующая игра через " + left + " c</span>";
+    }
+    paint();
+    var iv = setInterval(function () {
+      left--;
+      if (left > 0) paint();
+      if (left <= 0) { clearInterval(iv); pill.remove(); showNext(); }
+    }, 1000);
+    timers.push(iv);
+  }
+
   function showNext() {
     var last = stars >= TOTAL;
     $("nextEmoji").textContent = last ? "🎉" : "⭐";
@@ -705,7 +736,7 @@
     game.mount(stage, function () {
       if (finished) return; finished = true;
       addStar();
-      later(function () { showNext(); }, 550);
+      countdownToNext(10);
     });
   }
 
@@ -749,7 +780,8 @@
 
   if (IS_QA) {
     var qa = (location.search.match(/qa=(\d+)/) || [])[1];
-    if (qa === "100") { setTimeout(function () { show("s-final"); }, 300); }
+    if (qa === "101") { setTimeout(function () { show("s-game"); countdownToNext(10); }, 300); }
+    else if (qa === "100") { setTimeout(function () { show("s-final"); }, 300); }
     else if (qa === "99") { setTimeout(function () { show("s-game"); stars = 2; showNext(); }, 300); }
     else if (qa) setTimeout(function () { queue = [Number(qa)]; current = 0; nextGame(); }, 200);
   }
