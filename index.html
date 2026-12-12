@@ -112,6 +112,24 @@
   #fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   .final{position:relative;z-index:2;text-align:center}
   .code{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:16px;background:rgba(255,209,102,.14);border:1px dashed rgba(255,209,102,.6);font-weight:800;color:#ffe0a3}
+
+  /* прицеливание в боулинге */
+  .aim{position:absolute;top:44px;bottom:96px;width:0;border-left:2px dashed rgba(160,190,255,.4);pointer-events:none;z-index:2}
+  .aim-dot{position:absolute;top:26px;font-size:18px;transform:translateX(-50%);pointer-events:none;z-index:3}
+  .ball{transition:none}
+
+  /* колесо: подписи и стрелка */
+  .wheel-box{position:relative;width:260px;height:260px;display:grid;place-items:center}
+  .wheel{position:relative}
+  .wheel::after{content:"";display:none}
+  .wheel-arrow{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:22px;color:#ffd166;z-index:4;text-shadow:0 0 12px rgba(255,209,102,.9);pointer-events:none}
+  .wheel-label{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9px;font-weight:800;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.65);line-height:1.1}
+  .wheel-label span{font-size:13px}
+
+  .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:340px;margin:4px auto 0}
+  .legend-item{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(129,140,248,.2);font-size:10px;font-weight:700;color:#c7d2fe}
+  .legend-item span{font-size:15px}
+  .legend-item.win{background:rgba(255,209,102,.2);border-color:rgba(255,209,102,.7);color:#ffe0a3}
 </style>
 </head>
 <body>
@@ -230,16 +248,18 @@
   /* ================= ИГРЫ ================= */
   var GAMES = [];
 
-  /* 1. снежинки */
+  /* 1. снежинки: ✨ отнимает одну */
   GAMES.push({
     title: "Поймай снежинки ❄️",
-    hint: "Тапай по снежинкам. Нужно поймать 12 — без таймера, спешить некуда.",
+    hint: "Лови снежинки: нужно 12. Жёлтая искра ✨ отнимает одну — не трогай её!",
     mount: function (stage, done) {
-      var caught = 0;
+      var caught = 0, finished = false;
       progress(0, 12);
       every(function () {
+        var isSpark = Math.random() < .18;
         var f = document.createElement("div");
-        f.className = "flake"; f.textContent = Math.random() < .18 ? "✨" : "❄️";
+        f.className = "flake"; f.textContent = isSpark ? "✨" : "❄️";
+        if (isSpark) f.style.filter = "drop-shadow(0 0 12px rgba(255,215,90,.9))";
         f.style.left = (6 + Math.random() * 84) + "%";
         var dur = 3.2 + Math.random() * 2.6;
         f.style.transitionDuration = dur + "s";
@@ -248,12 +268,19 @@
         f.addEventListener("transitionend", function () { f.remove(); });
         f.addEventListener("pointerdown", function (ev) {
           ev.preventDefault();
-          if (f.dataset.hit) return; f.dataset.hit = "1";
+          if (f.dataset.hit || finished) return; f.dataset.hit = "1";
           f.classList.add("pop");
-          caught++; progress(caught, 12);
-          beep(640 + Math.min(10, caught) * 35, .07, "triangle"); buzz(12);
+          if (isSpark) {
+            caught = Math.max(0, caught - 1);
+            toast("✨ Искра! −1 снежинка", 1100);
+            beep(200, .16, "sawtooth"); buzz(25);
+          } else {
+            caught++;
+            beep(640 + Math.min(10, caught) * 35, .07, "triangle"); buzz(12);
+          }
+          progress(caught, 12);
           setTimeout(function () { f.remove(); }, 240);
-          if (caught >= 12) done();
+          if (caught >= 12) { finished = true; done(); }
         });
       }, 420);
     }
@@ -295,24 +322,32 @@
     }
   });
 
-  /* 3. квиз */
+  /* 3. квиз: 10 вопросов, 3 случайных */
+  var QUIZ = [
+    { q: "Что Дед Мороз делает в 3 часа ночи?", o: ["Спит, как все нормальные деды", "Проверяет, кто не спал и видел подарки", "Смотрит сериалы под оливье"] },
+    { q: "Самый новогодний звук?", o: ["Бой курантов", "Хруст снега", "Щелчок открываемой банки мандаринов"] },
+    { q: "Ты загадываешь желание в 23:59. Что дальше?", o: ["Оно обязательно сбудется", "Сбудется, если не забыть его к утру", "Ты уже забыла, что загадала"] },
+    { q: "Идеальный новогодний фильм?", o: ["«Ирония судьбы»", "«Один дома»", "«Гарри Поттер» — и никто не спорит"] },
+    { q: "Сколько мандаринов — норма?", o: ["Пара штук", "Килограмм", "Пока не закончатся"] },
+    { q: "Что важнее 31 декабря?", o: ["Успеть всё", "Успеть поесть", "Успеть ничего не делать"] },
+    { q: "Твой стиль ёлки?", o: ["Классика: шары и мишура", "Минимализм: гирлянда и всё", "Хаос, зато душевно"] },
+    { q: "Что делаешь в 00:01?", o: ["Звоню родным", "Достаю подарки", "Ищу салат"] },
+    { q: "Самый недооценённый новогодний атрибут?", o: ["Дождик", "Хлопушки", "Тёплые носки"] },
+    { q: "Снег за окном — это…", o: ["Красота", "Пробки", "Повод не выходить"] }
+  ];
   GAMES.push({
     title: "Новогодний тест 🎁",
-    hint: "Три вопроса. Правильных ответов нет — просто выбери тот, что ближе.",
+    hint: "Три случайных вопроса из десяти. Правильных ответов нет — просто выбирай.",
     mount: function (stage, done) {
-      var QUIZ = [
-        { q: "Что Дед Мороз делает в 3 часа ночи?", o: ["Спит, как все нормальные деды", "Проверяет, кто не спал и видел подарки", "Смотрит сериалы под оливье"] },
-        { q: "Самый новогодний звук?", o: ["Бой курантов", "Хруст снега", "Щелчок открываемой банки мандаринов"] },
-        { q: "Ты загадываешь желание в 23:59. Что дальше?", o: ["Оно обязательно сбудется", "Сбудется, если не забыть его к утру", "Ты уже забыла, что загадала"] }
-      ];
+      var items = shuffle(QUIZ).slice(0, 3);
       var idx = 0;
       var wrap = document.createElement("div");
       wrap.style.cssText = "position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 2px";
       stage.appendChild(wrap);
       function render() {
-        progress(idx + 1, QUIZ.length);
+        progress(idx + 1, items.length);
         wrap.innerHTML = "";
-        var item = QUIZ[idx];
+        var item = items[idx];
         var q = document.createElement("p"); q.className = "big"; q.textContent = item.q; wrap.appendChild(q);
         var lock = false;
         item.o.forEach(function (text, i) {
@@ -322,7 +357,7 @@
             toast(["Зачёт ✅", "Принято 😄", "Хороший выбор ✨"][i % 3], 1200);
             later(function () {
               idx++;
-              if (idx >= QUIZ.length) done(); else render();
+              if (idx >= items.length) done(); else render();
             }, 750);
           };
           wrap.appendChild(b);
@@ -332,7 +367,7 @@
     }
   });
 
-  /* 4. желание */
+  /* 4. желание: 10 нажатий */
   GAMES.push({
     title: "Загадай желание 🌟",
     hint: "Нажимай на звезду 10 раз — чем больше нажатий, тем ближе желание.",
@@ -365,7 +400,7 @@
 
   /* 5. наряди ёлку */
   GAMES.push({
-    title: "Наряди ёлку 🎄",
+    title: "Наряди ёлку 🌲",
     hint: "Тапай по экрану — вешай игрушки. Нужно 7 штук.",
     mount: function (stage, done) {
       var tree = document.createElement("div"); tree.className = "tree-big"; tree.textContent = "🌲";
@@ -389,38 +424,95 @@
     }
   });
 
-  /* 6. боулинг */
+  /* 6. боулинг с прицеливанием */
   GAMES.push({
     title: "Снежный боулинг 🎳",
-    hint: "Бросай снежок — сбей три кегли. Промахнуться нельзя, но можно бросать сколько угодно.",
+    hint: "Проведи пальцем по дорожке, чтобы прицелиться, и отпусти — снежок полетит туда. Можно промахнуться, но не проиграть.",
     mount: function (stage, done) {
       var lane = document.createElement("div"); lane.className = "lane";
       var pinsBox = document.createElement("div"); pinsBox.className = "pins";
       var pins = [0, 1, 2].map(function () { var p = document.createElement("div"); p.className = "pin"; pinsBox.appendChild(p); return p; });
-      var ball = document.createElement("div"); ball.className = "ball"; ball.textContent = "⚪";
+      lane.appendChild(pinsBox);
+      stage.appendChild(lane);
+
+      var aim = document.createElement("div"); aim.className = "aim";
+      var dot = document.createElement("div"); dot.className = "aim-dot"; dot.textContent = "🎯";
+      var ball = document.createElement("div"); ball.className = "ball"; ball.textContent = "❄️";
+      stage.appendChild(aim); stage.appendChild(dot); stage.appendChild(ball);
+
       var btn = document.createElement("button"); btn.className = "btn throw"; btn.textContent = "Бросить снежок ❄️";
-      lane.appendChild(pinsBox); stage.appendChild(lane); stage.appendChild(ball); stage.appendChild(btn);
       btn.style.position = "absolute"; btn.style.left = "50%"; btn.style.transform = "translateX(-50%)"; btn.style.bottom = "6px"; btn.style.width = "auto";
-      var left = 3; progress(0, 3);
-      btn.onclick = function () {
-        if (!left) return;
-        var target = pins.find(function (p) { return !p.classList.contains("fall"); });
-        if (!target) return;
-        btn.disabled = true;
-        var r = stage.getBoundingClientRect();
-        var pr = target.getBoundingClientRect();
-        ball.style.transition = "transform .45s cubic-bezier(.4,0,.2,1)";
-        ball.style.transform = "translate(" + (pr.left - r.left - r.width / 2 + 11) + "px," + (pr.top - r.top - stage.clientHeight + 52) + "px) rotate(360deg)";
+      stage.appendChild(btn);
+
+      var hits = 0, busy = false, aiming = false;
+      progress(0, 3);
+      function stageRect() { return stage.getBoundingClientRect(); }
+      function setAim(x) {
+        var r = stageRect();
+        x = Math.max(26, Math.min(r.width - 26, x));
+        aim.style.left = x + "px";
+        dot.style.left = x + "px";
+        aim.dataset.x = x;
+      }
+      setAim(stage.clientWidth / 2);
+      function onDown(e) {
+        if (busy) return;
+        aiming = true;
+        setAim(e.clientX - stageRect().left);
+      }
+      function onMove(e) {
+        if (!aiming || busy) return;
+        e.preventDefault();
+        setAim(e.clientX - stageRect().left);
+      }
+      function onUp() { if (aiming && !busy) { aiming = false; throwBall(); } }
+      stage.addEventListener("pointerdown", onDown);
+      stage.addEventListener("pointermove", onMove);
+      stage.addEventListener("pointerup", onUp);
+      stage.addEventListener("pointercancel", function () { aiming = false; });
+      btn.onclick = function (e) { e.stopPropagation(); throwBall(); };
+
+      function throwBall() {
+        if (busy) return;
+        var standing = pins.filter(function (p) { return !p.classList.contains("fall"); });
+        if (!standing.length) return;
+        busy = true; btn.disabled = true;
+        var r = stageRect();
+        var aimX = Number(aim.dataset.x) || r.width / 2;
+        var chosen = null, best = 46;
+        standing.forEach(function (p) {
+          var pr = p.getBoundingClientRect();
+          var cx = pr.left - r.left + pr.width / 2;
+          var d = Math.abs(cx - aimX);
+          if (d < best) { best = d; chosen = p; }
+        });
+        var targetX = aimX, targetY = stage.clientHeight * 0.2;
+        if (chosen) {
+          var cr = chosen.getBoundingClientRect();
+          targetX = cr.left - r.left + cr.width / 2;
+          targetY = cr.top - r.top + cr.height / 2;
+        }
+        ball.style.transition = "left .45s cubic-bezier(.3,.1,.3,1), top .45s cubic-bezier(.3,.1,.3,1), transform .45s";
+        ball.style.left = targetX + "px";
+        ball.style.top = targetY + "px";
+        ball.style.transform = "translate(-50%,-50%) rotate(400deg)";
         beep(300, .1, "triangle");
         later(function () {
-          target.classList.add("fall"); buzz(25); beep(180, .1, "square");
-          left--; progress(3 - left, 3);
+          if (chosen) {
+            chosen.classList.add("fall");
+            hits++; progress(hits, 3);
+            beep(180, .12, "square"); buzz(25);
+          } else {
+            toast("Мимо! Ничего страшного — бросай ещё ❄️", 1400);
+            beep(200, .12, "sawtooth");
+          }
           ball.style.transition = "none";
-          ball.style.transform = "translateX(-50%)";
-          btn.disabled = false;
-          if (!left) { btn.textContent = "Все кегли! 🎉"; later(done, 500); }
-        }, 460);
-      };
+          ball.style.left = "50%"; ball.style.top = "auto";
+          ball.style.bottom = "64px"; ball.style.transform = "translate(-50%,0)";
+          busy = false; btn.disabled = false;
+          if (hits >= 3) { btn.textContent = "Все кегли! 🎉"; later(done, 600); }
+        }, 470);
+      }
     }
   });
 
@@ -448,22 +540,29 @@
     }
   });
 
-  /* 8. слово */
+  /* 8. слово: случайное из набора */
   GAMES.push({
     title: "Поймай слово ❄️",
     hint: "Нажимай буквы по порядку. Ошибка не страшна — просто попробуй ещё.",
     mount: function (stage, done) {
-      var WORD = "СНЕГ".split("");
+      var WORDS = ["СНЕГ", "ЁЛКА", "ЗИМА", "САЛЮТ", "ПОДАРОК"];
+      var WORD = shuffle(WORDS)[0].split("");
+      var ALPH = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЫЭЮЯ".split("");
+      var decoys = shuffle(ALPH.filter(function (c) { return WORD.indexOf(c) === -1; })).slice(0, 3);
+
       var wrap = document.createElement("div"); wrap.className = "word-row";
-      var slots = document.createElement("div"); slots.className = "slots"; slots.textContent = "· · · ·";
+      var slots = document.createElement("div"); slots.className = "slots";
+      slots.textContent = WORD.map(function () { return "·"; }).join(" ");
       var letters = document.createElement("div"); letters.className = "letters";
       wrap.appendChild(slots); wrap.appendChild(letters); stage.appendChild(wrap);
+
       var pos = 0; progress(0, WORD.length);
-      shuffle(WORD.concat(["А", "Л", "И"])).forEach(function (ch) {
+      shuffle(WORD.concat(decoys)).forEach(function (ch) {
         var b = document.createElement("button"); b.className = "letter"; b.textContent = ch;
         b.onclick = function () {
           if (ch === WORD[pos]) {
-            pos++; slots.textContent = WORD.slice(0, pos).join(" ") + (pos < WORD.length ? " · ·" : "");
+            pos++;
+            slots.textContent = WORD.slice(0, pos).join(" ") + (pos < WORD.length ? " " + WORD.slice(pos).map(function () { return "·"; }).join(" ") : "");
             progress(pos, WORD.length);
             b.disabled = true; b.style.opacity = ".35";
             beep(560 + pos * 80, .09); buzz(10);
@@ -478,37 +577,50 @@
     }
   });
 
-  /* 9. колесо предсказаний */
+  /* 9. колесо с подписями и стрелкой */
   GAMES.push({
     title: "Колесо предсказаний 🎡",
-    hint: "Крути колесо — оно выдаст предсказание на год.",
+    hint: "Стрелка покажет, что тебя ждёт. Крути и читай подпись стороны.",
     mount: function (stage, done) {
-      var PRED = [
-        "Тебя ждёт поездка, о которой будешь вспоминать весь год 🌍",
-        "Найдёшь занятие, от которого загорятся глаза ✨",
-        "Кто-то будет смешить тебя чаще, чем обычно 😄",
-        "Получится то, что давно откладывала 💪",
-        "Будет много мандаринов и мало поводов грустить 🍊",
-        "Появится новый друг или вернётся старый 🤝",
-        "Ты удивишь себя — в хорошем смысле 🌟",
-        "Год принесёт что-то неожиданное и классное 🎁"
+      var SECTORS = [
+        { label: "Подарок", emoji: "🎁", text: "Тебя ждёт подарок — возможно, неожиданный, но точно в тему." },
+        { label: "Поездка", emoji: "✈️", text: "Будет поездка, о которой ты будешь вспоминать весь год." },
+        { label: "Друзья", emoji: "🤝", text: "Появится новый друг или вернётся старый." },
+        { label: "Учёба", emoji: "📚", text: "Получится то, что давно откладывала — и без мучений." },
+        { label: "Сюрприз", emoji: "✨", text: "Случится что-то неожиданное и очень приятное." },
+        { label: "Веселье", emoji: "😄", text: "Кто-то будет смешить тебя чаще, чем обычно." },
+        { label: "Здоровье", emoji: "🍊", text: "Больше мандаринов, меньше поводов грустить." },
+        { label: "Мечта", emoji: "🌟", text: "Ты удивишь себя — в самом хорошем смысле." }
       ];
       var wrap = document.createElement("div"); wrap.className = "wheel-wrap";
+      var arrow = document.createElement("div"); arrow.className = "wheel-arrow"; arrow.textContent = "▼";
       var wheel = document.createElement("div"); wheel.className = "wheel";
+      var box = document.createElement("div"); box.className = "wheel-box";
+      box.appendChild(arrow); box.appendChild(wheel);
+      var legend = document.createElement("div"); legend.className = "legend";
+      SECTORS.forEach(function (s) {
+        var item = document.createElement("div"); item.className = "legend-item";
+        item.innerHTML = "<span>" + s.emoji + "</span>" + s.label;
+        legend.appendChild(item);
+      });
       var pred = document.createElement("div"); pred.className = "prediction"; pred.textContent = "Нажми, чтобы крутить";
       var btn = document.createElement("button"); btn.className = "btn"; btn.style.width = "auto"; btn.style.padding = "13px 26px"; btn.textContent = "Крутить 🎡";
-      wrap.appendChild(wheel); wrap.appendChild(pred); wrap.appendChild(btn); stage.appendChild(wrap);
+      wrap.appendChild(box); wrap.appendChild(legend); wrap.appendChild(pred); wrap.appendChild(btn);
+      stage.appendChild(wrap);
       var spun = 0; progress(0, 1);
       btn.onclick = function () {
         if (spun) return; spun = 1; btn.disabled = true;
-        var angle = 1440 + Math.floor(Math.random() * 720);
-        wheel.style.transform = "rotate(" + angle + "deg)";
+        var idx = Math.floor(Math.random() * SECTORS.length);
+        var target = 360 * 5 + (360 - (idx * 45 + 22.5)) % 360;
+        wheel.style.transform = "rotate(" + target + "deg)";
         beep(320, .2, "triangle"); buzz(20);
         later(function () {
-          pred.textContent = PRED[Math.floor(Math.random() * PRED.length)];
-          progress(1, 1);
+          var s = SECTORS[idx];
+          legend.children[idx].classList.add("win");
+          pred.textContent = s.emoji + " " + s.text;
+          progress(1, 1, s.label);
           beep(880, .15); buzz([20, 40, 20]);
-          later(done, 900);
+          later(done, 1100);
         }, 3100);
       };
     }
@@ -522,7 +634,7 @@
       var wrap = document.createElement("div"); wrap.className = "snowman";
       var balls = [0, 1, 2].map(function (i) {
         var b = document.createElement("button");
-        b.className = "sball"; b.textContent = ["⚪", "⚪", "⚪"][i];
+        b.className = "sball"; b.textContent = "⚪";
         b.style.order = String(i);
         wrap.appendChild(b);
         return b;
@@ -531,7 +643,7 @@
       var step = 0; progress(0, 3);
       balls.forEach(function (b, i) {
         b.onclick = function () {
-          if (i !== step) { beep(220, .1, "sawtooth"); b.classList.add("shake"); later(function(){b.classList.remove("shake");},300); return; }
+          if (i !== step) { beep(220, .1, "sawtooth"); b.classList.add("shake"); later(function () { b.classList.remove("shake"); }, 300); return; }
           b.classList.add("done"); b.textContent = i === 2 ? "⛄" : "⚪";
           step++; progress(step, 3);
           beep(600 + step * 90, .1); buzz(10);
@@ -595,16 +707,15 @@
       requestAnimationFrame(loop);
     })();
   }
-  function celebrate() { beep(660, .12); later(function(){beep(880,.12);},140); later(function(){beep(1046,.2);},290); buzz([40, 80, 40]); }
+  function celebrate() { beep(660, .12); later(function () { beep(880, .12); }, 140); later(function () { beep(1046, .2); }, 290); buzz([40, 80, 40]); }
 
   $("startBtn").onclick = function () { beep(600, .1); startRun(); };
   $("shareBtn").onclick = function () {
-    var text = "Ёлка-то горит! 🎄 (прошла новогодний квест)";
+    var text = "Ёлка-то горит! 🎄";
     if (navigator.share) navigator.share({ text: text }).catch(function () {});
     else if (navigator.clipboard) { navigator.clipboard.writeText(text); toast("Код скопирован!", 1600); }
   };
 
-  // отладочный переход к игре: только локально
   if (IS_QA) {
     var qa = (location.search.match(/qa=(\d+)/) || [])[1];
     if (qa) setTimeout(function () { queue = [Number(qa)]; current = 0; nextGame(); }, 200);
