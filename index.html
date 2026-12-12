@@ -682,25 +682,6 @@
   });
 
   /* ================= ПЕРЕХОД ДАЛЬШЕ ================= */
-  function countdownToNext(sec) {
-    var left = sec;
-    var stage = $("stage");
-    var pill = document.createElement("div");
-    pill.className = "countdown-pill";
-    stage.appendChild(pill);
-    function paint() {
-      pill.innerHTML = "⭐ Звезда " + stars + " из " + TOTAL +
-        "<span>Следующая игра через " + left + " c</span>";
-    }
-    paint();
-    var iv = setInterval(function () {
-      left--;
-      if (left > 0) paint();
-      if (left <= 0) { clearInterval(iv); pill.remove(); showNext(); }
-    }, 1000);
-    timers.push(iv);
-  }
-
   function showNext() {
     var last = stars >= TOTAL;
     $("nextEmoji").textContent = last ? "🎉" : "⭐";
@@ -736,7 +717,7 @@
     game.mount(stage, function () {
       if (finished) return; finished = true;
       addStar();
-      countdownToNext(10);
+      later(showNext, 5000);
     });
   }
 
@@ -780,8 +761,7 @@
 
   if (IS_QA) {
     var qa = (location.search.match(/qa=(\d+)/) || [])[1];
-    if (qa === "101") { setTimeout(function () { show("s-game"); countdownToNext(10); }, 300); }
-    else if (qa === "100") { setTimeout(function () { show("s-final"); }, 300); }
+    if (qa === "100") { setTimeout(function () { show("s-final"); }, 300); }
     else if (qa === "99") { setTimeout(function () { show("s-game"); stars = 2; showNext(); }, 300); }
     else if (qa) setTimeout(function () { queue = [Number(qa)]; current = 0; nextGame(); }, 200);
   }
