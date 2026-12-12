@@ -130,6 +130,13 @@
   .legend-item{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(129,140,248,.2);font-size:10px;font-weight:700;color:#c7d2fe}
   .legend-item span{font-size:15px}
   .legend-item.win{background:rgba(255,209,102,.2);border-color:rgba(255,209,102,.7);color:#ffe0a3}
+
+  .next-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,10,24,.72);backdrop-filter:blur(6px);z-index:15;padding:20px}
+  .next-overlay.show{display:flex;animation:in .25s ease}
+  .next-card{width:100%;max-width:340px;text-align:center;background:rgba(20,28,58,.95);border:1px solid rgba(129,140,248,.35);border-radius:24px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .next-card .emoji-xl{font-size:56px}
+  .next-card .big{font-size:20px;margin-bottom:4px}
+  .next-card .hint{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -158,6 +165,14 @@
       <div id="stage">
         <div class="hud"><span id="gProgress">0 / 1</span><span id="gExtra"></span></div>
       </div>
+      <div class="next-overlay" id="nextOverlay">
+        <div class="next-card">
+          <div class="emoji-xl" id="nextEmoji">⭐</div>
+          <div class="big" id="nextTitle">Звезда получена!</div>
+          <p class="hint" id="nextSub">1 из 4</p>
+          <button class="btn" id="nextBtn">Дальше →</button>
+        </div>
+      </div>
     </section>
 
     <section class="screen" id="s-final">
@@ -172,7 +187,8 @@
           <p class="hint">Секретный код: <span class="code">Ёлка-то горит! 🎄</span></p>
           <p class="hint">Скинь его тому, кто прислал QR — он поймёт, что ты дошла до конца 😉</p>
         </div>
-        <button class="btn ghost" id="shareBtn" style="margin-top:12px">Поделиться кодом</button>
+        <button class="btn" id="replayBtn" style="margin-top:14px">Сыграть ещё раз 🔄</button>
+        <button class="btn ghost" id="shareBtn" style="margin-top:10px">Поделиться кодом</button>
       </div>
     </section>
   </main>
@@ -492,10 +508,10 @@
           targetX = cr.left - r.left + cr.width / 2;
           targetY = cr.top - r.top + cr.height / 2;
         }
-        ball.style.transition = "left .45s cubic-bezier(.3,.1,.3,1), top .45s cubic-bezier(.3,.1,.3,1), transform .45s";
+        ball.style.transition = "left .45s cubic-bezier(.3,.1,.3,1), top .45s cubic-bezier(.3,.1,.3,1)";
         ball.style.left = targetX + "px";
         ball.style.top = targetY + "px";
-        ball.style.transform = "translate(-50%,-50%) rotate(400deg)";
+        ball.style.transform = "translate(-50%,-50%)";
         beep(300, .1, "triangle");
         later(function () {
           if (chosen) {
@@ -653,6 +669,21 @@
     }
   });
 
+  /* ================= ПЕРЕХОД ДАЛЬШЕ ================= */
+  function showNext() {
+    var last = stars >= TOTAL;
+    $("nextEmoji").textContent = last ? "🎉" : "⭐";
+    $("nextTitle").textContent = last ? "Все звёзды собраны!" : "Звезда получена!";
+    $("nextSub").textContent = last ? "Осталось посмотреть финал" : stars + " из " + TOTAL + " · следующая игра";
+    $("nextBtn").textContent = last ? "Смотреть финал →" : "Дальше →";
+    var ov = $("nextOverlay");
+    ov.classList.add("show");
+    $("nextBtn").onclick = function () {
+      ov.classList.remove("show");
+      nextGame();
+    };
+  }
+
   /* ================= ЗАПУСК ================= */
   function startRun() {
     queue = shuffle(GAMES.map(function (g, i) { return i; })).slice(0, TOTAL);
@@ -674,8 +705,7 @@
     game.mount(stage, function () {
       if (finished) return; finished = true;
       addStar();
-      toast("Звезда " + stars + " из " + TOTAL + " ✨", 1500);
-      later(function () { nextGame(); }, 900);
+      later(function () { showNext(); }, 550);
     });
   }
 
@@ -710,6 +740,7 @@
   function celebrate() { beep(660, .12); later(function () { beep(880, .12); }, 140); later(function () { beep(1046, .2); }, 290); buzz([40, 80, 40]); }
 
   $("startBtn").onclick = function () { beep(600, .1); startRun(); };
+  $("replayBtn").onclick = function () { location.reload(); };
   $("shareBtn").onclick = function () {
     var text = "Ёлка-то горит! 🎄";
     if (navigator.share) navigator.share({ text: text }).catch(function () {});
@@ -718,7 +749,9 @@
 
   if (IS_QA) {
     var qa = (location.search.match(/qa=(\d+)/) || [])[1];
-    if (qa) setTimeout(function () { queue = [Number(qa)]; current = 0; nextGame(); }, 200);
+    if (qa === "100") { setTimeout(function () { show("s-final"); }, 300); }
+    else if (qa === "99") { setTimeout(function () { show("s-game"); stars = 2; showNext(); }, 300); }
+    else if (qa) setTimeout(function () { queue = [Number(qa)]; current = 0; nextGame(); }, 200);
   }
 })();
 </script>
